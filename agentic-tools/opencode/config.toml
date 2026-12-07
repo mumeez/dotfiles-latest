@@ -1,0 +1,43 @@
+# OpenCode MCP Configuration
+# Add tools to enhance your AI coding agent
+
+[mcp]
+enabled = true
+
+# File System - project-scoped file access
+[mcp.servers.filesystem]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem@2.4.1", "~/Developer"]
+description = "Read/write files in ~/Developer"
+
+# Context7 - Real-time documentation lookup
+[mcp.servers.context7]
+type = "remote"
+url = "https://mcp.context7.com/mcp"
+description = "Up-to-date docs for any coding question"
+
+# Exa - Web search for AI agents
+[mcp.servers.exa]
+type = "remote"
+url = "https://mcp.exa.ai/mcp"
+description = "Semantic web search for AI"
+
+# Sentry - Error tracking
+[mcp.servers.sentry]
+type = "remote"
+url = "https://mcp.sentry.dev/mcp"
+description = "Debug errors and monitor issues"
+
+
+# Brave Search - Web search
+# Requires: BRAVE_API_KEY environment variable
+# [mcp.servers.brave-search]
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-brave-search"]
+# description = "Web search"
+
+# E2B - Code execution sandbox
+# [mcp.servers.e2b]
+# type = "remote"
+# url = "https://mcp.e2b.dev"
+# description = "Run code in secure sandboxes"

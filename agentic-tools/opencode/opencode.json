@@ -1,0 +1,74 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "small_model": "opencode/flint-40b-free",
+  "default_agent": "orchestrator",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "ornith:9b": {
+          "name": "Ornith 1.0 9B",
+          "tool_call": true,
+          "limit": {
+            "context": 262144,
+            "output": 8192
+          }
+        },
+        "phi4-mini:latest": {
+          "name": "Phi-4 Mini 3.8B",
+          "tool_call": true,
+          "limit": {
+            "context": 131072,
+            "output": 4096
+          }
+        }
+      }
+    }
+  },
+  "agent": {
+    "orchestrator": {
+      "mode": "primary",
+      "color": "#e64980",
+      "description": "Routes complex work across specialized subagents"
+    },
+    "code-reviewer": {
+      "mode": "subagent",
+      "color": "#ff6b6b",
+      "temperature": 0.1
+    },
+    "debug-agent": {
+      "mode": "subagent",
+      "color": "#f0a500",
+      "temperature": 0.2
+    },
+    "test-writer": {
+      "mode": "subagent",
+      "color": "#51cf66",
+      "temperature": 0.2
+    },
+    "macos-toolsmith": {
+      "mode": "subagent",
+      "color": "#748ffc",
+      "temperature": 0.3
+    },
+    "web-researcher": {
+      "mode": "subagent",
+      "color": "#20c997",
+      "temperature": 0.3
+    },
+    "docs-writer": {
+      "mode": "subagent",
+      "color": "#9775fa",
+      "temperature": 0.2
+    },
+    "vault-curator": {
+      "mode": "subagent",
+      "color": "#f06595",
+      "temperature": 0.2
+    }
+  }
+}

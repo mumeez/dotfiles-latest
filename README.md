@@ -19,5 +19,6 @@ Personal macOS dotfiles for my daily setup (Apple Silicon · AeroSpace · Sketch
 | `rex/` | Rex terminal multiplexer config |
 | `fastfetch/` | Fastfetch system info config |
 | `btop/` | btop system monitor config |
+| `agentic-tools/` | AI / agentic coding stack (global rules, 19 skills, Claude Code, Antigravity/Gemini, OpenCode agents & MCP, Ollama script) |
 
 > **Note:** Shell secrets and machine-specific environment variables (e.g. `~/.zshrc.local`) are intentionally excluded from this public repository.
