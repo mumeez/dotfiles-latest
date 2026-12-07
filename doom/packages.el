@@ -35,8 +35,15 @@
 ;; Auto-toggle LaTeX fragments in org-mode
 (package! org-fragtog)
 
-;; Visually align org-mode tables (WYSIWYG)
-(package! valign)
+;; Clean indentation guides inside Org blocks when org-indent-mode is active
+(package! org-modern-indent
+  :recipe (:host github :repo "jdtsmith/org-modern-indent"))
+
+;; Modern UI polish: generous breathing room around windows & modeline
+(package! spacious-padding)
+
+;; Centered floating fuzzy finder for Vertico (Telescope / Raycast style)
+(package! vertico-posframe)
 
 ;; ── Examples (commented) ─────────────────────────────────────────────────
 

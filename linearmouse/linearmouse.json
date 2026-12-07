@@ -1,0 +1,75 @@
+{
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.10.4",
+  "schemes" : [
+    {
+      "buttons" : {
+        "mappings" : [
+          {
+            "action" : "mouse.button.middle",
+            "button" : 2,
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          },
+          {
+            "action" : "mouse.button.back",
+            "button" : 3,
+            "command" : false,
+            "control" : false,
+            "option" : false,
+            "shift" : false
+          }
+        ],
+        "universalBackForward" : false
+      },
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0xfaa0",
+          "productName" : "Nulea BT5.0 ",
+          "vendorID" : "0x25a7"
+        }
+      },
+      "pointer" : {
+        "acceleration" : 0.1965,
+        "speed" : 0.2506
+      },
+      "scrolling" : {
+        "modifiers" : {
+          "command" : {
+            "type" : "zoom"
+          },
+          "option" : {
+            "type" : "preventDefault"
+          }
+        },
+        "reverse" : {
+          "vertical" : false
+        }
+      }
+    },
+    {
+      "if" : {
+        "device" : {
+          "category" : "mouse",
+          "productID" : "0x80a8",
+          "productName" : "ORBIT BT5.0",
+          "vendorID" : "0x47d"
+        }
+      },
+      "scrolling" : {
+        "modifiers" : {
+          "vertical" : {
+            "command" : {
+              "type" : "alterOrientation"
+            },
+            "option" : {
+              "type" : "zoom"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

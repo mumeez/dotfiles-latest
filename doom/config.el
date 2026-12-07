@@ -8,24 +8,23 @@
       user-mail-address "mumeez85@proton.me")
 
 ;; ── Fonts ─────────────────────────────────────────────────────────────────
-;; JetBrainsMono Nerd Font — monospaced code plus patched icon glyphs.
-;; The Propo variant is proportional, so org prose (mixed-pitch) still reads
-;; like a word processor instead of a terminal.
+;; JetBrainsMono Nerd Font for code + patched icon glyphs; real proportional
+;; sans-serif (Helvetica Neue) and serif (Charter) for Org prose (`mixed-pitch').
 (setq doom-font (font-spec :family "JetBrainsMono Nerd Font" :size 16 :weight 'regular)
-      doom-variable-pitch-font (font-spec :family "JetBrainsMono Nerd Font Propo" :size 16)
+      doom-variable-pitch-font (font-spec :family "Helvetica Neue" :size 16)
       doom-big-font (font-spec :family "JetBrainsMono Nerd Font" :size 18)
       doom-symbol-font (font-spec :family "Symbols Nerd Font Mono" :size 16)
-      doom-serif-font (font-spec :family "JetBrainsMono Nerd Font" :size 16))
+      doom-serif-font (font-spec :family "Charter" :size 16))
 
 ;; ── Theme ──────────────────────────────────────────────────────────────────
-;; Doom uses doom-one when `doom-theme' is nil. To switch:
-;; (setq doom-theme 'doom-laserwave)
+(setq doom-theme 'doom-dracula)
 
 ;; ── UI / Behavior ─────────────────────────────────────────────────────────
 (setq display-line-numbers-type t       ;; absolute line numbers
       confirm-kill-emacs nil            ;; just quit, no questions
       mouse-wheel-scroll-amount '(1 ((shift) . 1))
       mouse-wheel-progressive-speed nil)
+(setq-default line-spacing 0.15)        ;; airy vertical breathing room
 
 ;; ── Org Mode ──────────────────────────────────────────────────────────────
 (setq org-directory "~/org/"
@@ -48,7 +47,6 @@
 ;; Org mode visual settings
 (setq org-hide-emphasis-markers t
       org-hide-leading-stars t
-      org-odd-levels-only t
       org-pretty-entities t
       org-return-follows-link t
       org-src-fontify-natively t
@@ -61,25 +59,34 @@
 ;; `S-TAB` for global folding
 
 ;; Org-roam-ui: interactive force-directed graph (SPC n r u)
+;; Keybindings live outside `after!' so they work immediately before the
+;; package is loaded (both commands are autoloaded).
+(map! :leader
+      :desc "Org-roam UI graph" "n r u" #'org-roam-ui-open
+      :desc "Org-roam static graph" "n r g" #'org-roam-graph)
+
 (after! org-roam-ui
   (setq org-roam-ui-sync-theme t
         org-roam-ui-follow t
-        org-roam-ui-update-on-save t)
-  (map! :leader
-        :desc "Org-roam UI graph" "n r u" #'org-roam-ui-open
-        :desc "Org-roam static graph" "n r g" #'org-roam-graph))
+        org-roam-ui-update-on-save t))
 
 ;; Org capture templates (SPC X to capture)
-(setq org-capture-templates
-      '(("t" "Todo" entry (file+headline "~/org/todo.org" "Tasks")
-         "* TODO %?\n%i\n%a")
-        ("n" "Note" entry (file+olp "~/org/notes.org" "Notes")
-         "* %?\n%i\n%U")
-        ("j" "Journal" entry (file+datetree "~/org/journal.org")
-         "* %?\n%i\n%U")))
+;; Set inside `after! org' so Doom's defaults do not overwrite them.
+(after! org
+  (setq org-capture-templates
+        '(("t" "Todo" entry (file+headline "~/org/todo.org" "Tasks")
+           "* TODO %?\n%i\n%a")
+          ("n" "Note" entry (file+olp "~/org/notes.org" "Notes")
+           "* %?\n%i\n%U")
+          ("j" "Journal" entry (file+datetree "~/org/journal.org")
+           "* %?\n%i\n%U"))))
 
 ;; ── macOS specific ────────────────────────────────────────────────────────
 (when (featurep :system 'macos)
+  ;; Borderless rounded window for clean AeroSpace + SketchyBar tiling.
+  ;; To restore macOS traffic lights, replace this with:
+  ;; (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
+  (add-to-list 'default-frame-alist '(undecorated-round . t))
   ;; Use `open' command for external links (browser, etc.)
   (setq browse-url-browser-function 'browse-url-default-macosx-browser
         ns-pop-up-frames nil
@@ -91,10 +98,13 @@
       evil-vsplit-window-right t)
 
 ;; ── Modeline ──────────────────────────────────────────────────────────────
-(setq doom-modeline-major-mode-icon t
+(setq doom-modeline-height 32
+      doom-modeline-bar-width 4
+      doom-modeline-major-mode-icon t
       doom-modeline-buffer-file-name-style 'truncate-with-project
       doom-modeline-minor-modes nil
-      doom-modeline-enable-word-count nil)
+      doom-modeline-enable-word-count nil
+      doom-modeline-lsp t)
 
 ;; ── Dashboard ─────────────────────────────────────────────────────────────
 ;; Doom's dashboard uses the ASCII banner function as the canvas: on graphical
@@ -249,24 +259,47 @@ If the cache is already fresh this is instant; clear it with
 (setq +verse--timer (run-at-time (* 6 60 60) (* 6 60 60) #'+verse--check))
 
 ;; ── Performance ───────────────────────────────────────────────────────────
-;; Garbage collection: less frequent GC during normal use
-(setq gc-cons-threshold (* 100 1024 1024)  ; 100 MB
-      read-process-output-max (* 4 1024 1024))  ; 4 MB
+;; Tune Doom's built-in `gcmh' (rather than hardcoding `gc-cons-threshold')
+;; so GC stays out of your way while typing and collects during idle time.
+(setq gcmh-high-cons-threshold (* 64 1024 1024)  ; 64 MB
+      read-process-output-max (* 4 1024 1024))   ; 4 MB
 
 ;; Native compilation is enabled in this build (Emacs 31.1, emacs-app cask).
 
 ;; ── Custom Package Configurations ──────────────────────────────────────────
 
+;; Spacious padding: generous breathing room around windows and modeline
+(use-package! spacious-padding
+  :hook (after-init . spacious-padding-mode)
+  :config
+  (setq spacious-padding-widths
+        '(:internal-border-width 14
+          :header-line-width 4
+          :mode-line-width 6
+          :tab-width 4
+          :right-divider-width 20
+          :scroll-bar-width 8
+          :fringe-width 8)))
+
+;; Vertico posframe: centered floating fuzzy finder (Telescope / Raycast style)
+(use-package! vertico-posframe
+  :after vertico
+  :config
+  (setq vertico-posframe-parameters
+        '((left-fringe . 10)
+          (right-fringe . 10)))
+  (vertico-posframe-mode 1))
+
 ;; Jinx: Just-in-time, high-performance spell checking.
-;; The native module compiles on first use; enchant must be installed.
+;; Deferred to `doom-first-file-hook' so startup stays fast.
 (use-package! jinx
-  :init
-  (global-jinx-mode 1)
+  :hook (doom-first-file . global-jinx-mode)
   :config
   (setq jinx-languages "en_US")
-  ;; Use M-$ for spell correction (classic Emacs binding)
-  (keymap-global-set "M-$" #'jinx-correct)
-  (keymap-global-set "C-M-$" #'jinx-languages))
+  ;; Classic Emacs binding + Neovim's `z=' muscle memory in Evil normal mode
+  (map! :n "z=" #'jinx-correct
+        "M-$" #'jinx-correct
+        "C-M-$" #'jinx-languages))
 
 ;; Yazi: Integration with the yazi terminal file manager.
 ;; Doom starts the Emacs server automatically on graphical launches, so
@@ -301,22 +334,32 @@ If the cache is already fresh this is instant; clear it with
 ;; ── Org mode visual enhancements ──────────────────────────────────────────
 
 ;; Org-modern: cleaner, more modern org-mode rendering
-;; Global mode automatically activates in any org buffer
-(global-org-modern-mode 1)
+(after! org
+  (global-org-modern-mode 1))
 
-;; Org-appear: auto-show emphasis markers when cursor enters text.
-;; It is a buffer-local mode, so enable it via the org-mode hook.
+;; Org-modern-indent: clean block indentation guides with `org-indent-mode'
+(use-package! org-modern-indent
+  :hook (org-indent-mode . org-modern-indent-mode))
+
+;; Org-appear: auto-show emphasis markers when cursor enters text
 (add-hook 'org-mode-hook #'org-appear-mode)
 (setq org-appear-autoemphasis t
       org-appear-autolinks t)
 
-;; Mixed-pitch: proportional font in org-mode for a word-processor feel
+;; Org-fragtog: automatically toggle LaTeX previews at point
+(add-hook 'org-mode-hook #'org-fragtog-mode)
+
+;; Mixed-pitch: proportional prose + monospaced code/tables in Org buffers
 (setq mixed-pitch-set-height t)
 (add-hook 'org-mode-hook #'mixed-pitch-mode)
 
-;; Valign: visually align org tables
-(after! valign
-  (add-hook 'org-mode-hook #'valign-mode))
+;; Scaled Org headings for clear document hierarchy
+(custom-set-faces!
+  '(org-document-title :height 1.4 :weight bold)
+  '(org-level-1 :height 1.25 :weight bold)
+  '(org-level-2 :height 1.15 :weight semi-bold)
+  '(org-level-3 :height 1.08 :weight semi-bold)
+  '(org-level-4 :height 1.04 :weight medium))
 
 ;; Org structure templates: type <sh TAB to get #+BEGIN_SRC sh ... #+END_SRC
 (after! org
