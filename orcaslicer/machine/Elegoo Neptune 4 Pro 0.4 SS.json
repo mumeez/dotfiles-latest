@@ -1,0 +1,37 @@
+{
+    "default_filament_profile": [
+        "SUNLU PLA+ 2.0 @N4Pro 0.4 SS"
+    ],
+    "default_print_profile": "0.20mm Balanced @N4Pro 0.4 SS",
+    "deretraction_speed": [
+        "40"
+    ],
+    "from": "User",
+    "inherits": "Elegoo Neptune 4 Pro 0.4 nozzle",
+    "is_custom_defined": "0",
+    "name": "Elegoo Neptune 4 Pro 0.4 SS",
+    "nozzle_type": [
+        "stainless_steel"
+    ],
+    "print_host": "",
+    "printer_settings_id": "Elegoo Neptune 4 Pro 0.4 SS",
+    "retraction_length": [
+        "0.6"
+    ],
+    "retraction_speed": [
+        "45"
+    ],
+    "version": "2.4.0.3",
+    "wipe": [
+        "1"
+    ],
+    "wipe_distance": [
+        "1.2"
+    ],
+    "z_hop": [
+        "0.4"
+    ],
+    "z_hop_types": [
+        "Auto Lift"
+    ]
+}
