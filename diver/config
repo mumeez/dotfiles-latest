@@ -1,0 +1,24 @@
+# Diver configuration (~/.config/diver/config)
+# Ghostty-style key = value settings — press Cmd+Shift+, in Diver to hot-reload
+
+theme = rose-pine
+app-icon = mask-dark
+icon-style = tinted
+icon-size = 84
+window-opacity = 1.00
+layout-mode = dwindle
+default-view-mode = grid
+startup-spaces = 1
+startup-path = ~
+show-sidebar = true
+show-hidden = false
+show-preview = false
+show-thumbnails = true
+sort-by = name
+sort-ascending = true
+terminal = Ghostty
+
+# Pinned sidebar folders
+pinned = ~/Walls
+pinned = ~/Roms
+pinned = ~/Pictures

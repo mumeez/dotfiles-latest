@@ -1,0 +1,9 @@
+.DS_Store
+*.bak
+*.swp
+*.swo
+*~
+__pycache__/
+*.zwc
+.env
+*.local

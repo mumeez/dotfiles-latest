@@ -1,0 +1,45 @@
+-- Rex init — migrated from tmux, kitty, Ghostty and Herdr; see migration report
+
+-- tmux
+-- Rex has no repeat timer: each repeat binding is written twice — as a
+-- sequence and again in the "repeat" mode, entered with ctrl+b>ctrl+r
+rex.mode("repeat", { exclusive = true })
+rex.bind("ctrl+b>ctrl+r", "client.mode.enter", { name = "repeat" })
+rex.bind("repeat/enter", "client.mode.exit")
+rex.bind("repeat/escape", "client.mode.exit")
+
+rex.bind("ctrl+b>shift+\\", "pane.split", { direction = "right" })
+rex.bind("ctrl+b>-", "pane.split", { direction = "down" })
+rex.bind("ctrl+b>u", "client.tab.goto", { index = 1 })
+rex.bind("ctrl+b>i", "client.tab.goto", { index = 2 })
+-- tmux's ctrl+b>o, ctrl+b>p and ctrl+b>s lost these conflicts: kitty won
+-- each, and its lines have no Rex action, so nothing is written here.
+rex.bind("ctrl+b>shift+j", "pane.balance")
+rex.bind("ctrl+b>shift+k", "pane.balance")
+rex.bind("ctrl+b>alt+j", "pane.balance")
+rex.bind("ctrl+b>alt+k", "pane.balance")
+rex.bind("ctrl+b>r", "client.config.reload")
+rex.bind("ctrl+b>m", "client.tab.previous")
+rex.bind("ctrl+b>shift+m", "pane.zoom")
+rex.bind("repeat/shift+m", "pane.zoom")
+rex.bind("ctrl+b>left", "pane.resize", { amount = 1, direction = "left" })
+rex.bind("repeat/left", "pane.resize", { amount = 1, direction = "left" })
+rex.bind("ctrl+b>down", "pane.resize", { amount = 1, direction = "down" })
+rex.bind("repeat/down", "pane.resize", { amount = 1, direction = "down" })
+rex.bind("ctrl+b>up", "pane.resize", { amount = 1, direction = "up" })
+rex.bind("repeat/up", "pane.resize", { amount = 1, direction = "up" })
+rex.bind("ctrl+b>right", "pane.resize", { amount = 1, direction = "right" })
+rex.bind("repeat/right", "pane.resize", { amount = 1, direction = "right" })
+
+-- kitty
+rex.bind("cmd+k", "com.superlogical.terminal.clear")
+rex.bind("shift+cmd+k", "session.switch")
+rex.bind("ctrl+cmd+,", "client.config.reload")
+rex.bind("ctrl+shift+l", "pane.focus_next")
+rex.bind("ctrl+shift+h", "pane.focus_previous")
+rex.bind("ctrl+alt+cmd+h", "pane.resize", { direction = "left" })
+rex.bind("ctrl+alt+cmd+l", "pane.resize", { direction = "right" })
+rex.bind("ctrl+alt+cmd+k", "pane.resize", { direction = "up" })
+rex.bind("ctrl+alt+cmd+j", "pane.resize", { amount = 3, direction = "down" })
+rex.bind("alt+cmd+w", "pane.close")
+-- kitty's cmd+t and cmd+enter match Rex's own defaults: no lines written
