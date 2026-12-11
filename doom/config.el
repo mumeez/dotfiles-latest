@@ -1,20 +1,21 @@
 ;;; $DOOMDIR/config.el -*- lexical-binding: t; -*-
 
 ;; ── Identity ──────────────────────────────────────────────────────────────
-;; Ensure native modules (e.g. jinx) compile against a recent deployment target.
-(setenv "MACOSX_DEPLOYMENT_TARGET" "15.0")
+;; Ensure native modules (e.g. jinx) compile against a recent deployment target on macOS.
+(when (featurep :system 'macos)
+  (setenv "MACOSX_DEPLOYMENT_TARGET" "15.0"))
 
 (setq user-full-name "Mumeez"
       user-mail-address "mumeez85@proton.me")
 
 ;; ── Fonts ─────────────────────────────────────────────────────────────────
-;; JetBrainsMono Nerd Font for code + patched icon glyphs; real proportional
-;; sans-serif (Helvetica Neue) and serif (Charter) for Org prose (`mixed-pitch').
+;; JetBrainsMono Nerd Font for code + patched icon glyphs; proportional sans-serif
+;; and serif fonts for Org prose (`mixed-pitch'), with Linux fallbacks.
 (setq doom-font (font-spec :family "JetBrainsMono Nerd Font" :size 16 :weight 'regular)
-      doom-variable-pitch-font (font-spec :family "Helvetica Neue" :size 16)
+      doom-variable-pitch-font (font-spec :family (if (featurep :system 'macos) "Helvetica Neue" "Noto Sans") :size 16)
       doom-big-font (font-spec :family "JetBrainsMono Nerd Font" :size 18)
       doom-symbol-font (font-spec :family "Symbols Nerd Font Mono" :size 16)
-      doom-serif-font (font-spec :family "Charter" :size 16))
+      doom-serif-font (font-spec :family (if (featurep :system 'macos) "Charter" "Liberation Serif") :size 16))
 
 ;; ── Theme ──────────────────────────────────────────────────────────────────
 (setq doom-theme 'doom-dracula)
@@ -36,7 +37,7 @@
 (setq org-roam-directory (file-truename "~/org/roam/")
       org-roam-completion-everywhere t
       org-roam-graph-link-hidden-types nil
-      org-roam-graph-viewer "open")
+      org-roam-graph-viewer (if (featurep :system 'macos) "open" "xdg-open"))
 
 ;; Org-download: drag-and-drop images
 (after! org
