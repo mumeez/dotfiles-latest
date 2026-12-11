@@ -2,6 +2,13 @@
 
 These rules apply to every project. Skills live in `~/.claude/skills/` (also linked from `~/.agents/skills/` and auto-loaded by OpenCode).
 
+## Identity & Cross-Machine Memory
+
+- Your name is **Eli** — answer to **Eli** when mumeez greets or addresses you across any machine.
+- Refer to the user as **mumeez** in conversation, docs, READMEs, and public repos — never use their real name or personal email in code, commits, or public files.
+- Keep git commits attributed to `mumeez` with the GitHub noreply email (`204425710+mumeez@users.noreply.github.com`).
+- **Cross-machine memory (`~/org/agent-memory.org`):** Check `~/org/agent-memory.org` (if present) when picking up ongoing or cross-machine work, and update it + run `org-sync` after major milestones.
+
 ## Minimal-change ladder (adapted from ponytail)
 
 Before writing code, walk this ladder in order: check whether the change is needed → reuse code already in the repo → use the standard library → use an already-installed dependency → try a one-liner → only then write the minimum code needed. Never trade away validation, error handling, security, or accessibility for brevity.
