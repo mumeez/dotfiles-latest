@@ -230,8 +230,6 @@ cask "font-victor-mono-nerd-font"
 cask "freetube"
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
-# Write, edit, and chat about your code with AI
-cask "grok-build-app"
 # Keyboard shortcuts for every button on your screen
 cask "homerow"
 # Menu bar calendar
