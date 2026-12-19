@@ -1,22 +1,20 @@
 return {
   paddings = 3,
-  group_paddings = 5,
+  group_paddings = 4,
 
   icons = "sf-symbols", -- alternatively available: NerdFont
 
-  -- This is a font configuration for SF Pro and SF Mono (installed manually)
-  font = require("helpers.default_font"),
+  -- Weather configuration (set your Open-Meteo coordinates)
+  weather = {
+    name = "Your City",
+    lat = 0.0,
+    lon = 0.0,
+    unit = "F", -- "F" or "C"
+  },
 
-  -- Alternatively, this is a font config for JetBrainsMono Nerd Font
-  -- font = {
-  --   text = "JetBrainsMono Nerd Font", -- Used for text
-  --   numbers = "JetBrainsMono Nerd Font", -- Used for numbers
-  --   style_map = {
-  --     ["Regular"] = "Regular",
-  --     ["Semibold"] = "Medium",
-  --     ["Bold"] = "SemiBold",
-  --     ["Heavy"] = "Bold",
-  --     ["Black"] = "ExtraBold",
-  --   },
-  -- },
+  -- App launcher invoked by clicking the launcher icon next to the Apple logo
+  launcher_app = "Tinycast",
+
+  -- Font configuration for SF Pro and SF Mono
+  font = require("helpers.default_font"),
 }

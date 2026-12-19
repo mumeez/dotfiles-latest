@@ -2,23 +2,25 @@
 # Ghostty-style key = value settings — press Cmd+Shift+, in Diver to hot-reload
 
 theme = rose-pine
-app-icon = mask-dark
+app-icon = lookout-scuba
 icon-style = tinted
 icon-size = 84
-window-opacity = 1.00
+window-opacity = 0.94
 layout-mode = dwindle
 default-view-mode = grid
 startup-spaces = 1
-startup-path = ~
+startup-path = ~/Downloads
 show-sidebar = true
-show-hidden = false
-show-preview = false
+show-hidden = true
+show-preview = true
 show-thumbnails = true
 sort-by = name
 sort-ascending = true
-terminal = Ghostty
+return-key-renames = false
+terminal = Rex
 
 # Pinned sidebar folders
 pinned = ~/Walls
 pinned = ~/Roms
 pinned = ~/Pictures
+pinned = ~/Stl's

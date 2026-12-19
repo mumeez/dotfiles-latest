@@ -1,13 +1,10 @@
-tap "abue-ammar/tinycast", trusted: true
-tap "asio/popcorn-time"
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
 tap "bjarneo/cliamp"
 tap "d12frosted/emacs-plus", trusted: true
-tap "felixkratz/formulae", trusted: true
 tap "iina/mpv-iina"
+tap "lizardbyte/homebrew", "https://github.com/LizardByte/homebrew-homebrew", trusted: true
 tap "manaflow-ai/cmux"
 tap "nidnogg/zeitfetch"
-tap "nikitabobko/tap", trusted: true
 tap "popcorn-official/popcorn-desktop", "https://github.com/popcorntime/popcorntime.git"
 tap "samtay/tui"
 # GNU internationalization (i18n) and localization (l10n) library
@@ -88,6 +85,8 @@ brew "librsvg"
 brew "libtool"
 # Graph visualization software from AT&T and Bell Labs
 brew "graphviz"
+# Library for communicating with USB and Bluetooth HID devices
+brew "hidapi"
 # Improved top (interactive process viewer)
 brew "htop"
 # Comprehensive RPC framework
@@ -130,6 +129,8 @@ brew "pandoc"
 brew "pipx"
 # Package compiler and linker metadata toolkit
 brew "pkgconf"
+# Your Gateway to Embedded Software Development Excellence
+brew "platformio"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Static type checker for Python
@@ -188,16 +189,14 @@ brew "zsh-syntax-highlighting"
 brew "bjarneo/cliamp/cliamp", trusted: true
 # GNU Emacs text editor
 brew "d12frosted/emacs-plus/emacs-plus@30", args: ["with-imagemagick"]
-# A window border system for macOS
-brew "felixkratz/formulae/borders"
-# Custom macOS statusbar with shell plugin, interaction and graph support
-brew "felixkratz/formulae/sketchybar"
+# Self-hosted game stream host for Moonlight
+brew "lizardbyte/homebrew/sunshine", trusted: true
 # Instantaneous snapshots of system information
 brew "nidnogg/zeitfetch/zeitfetch", trusted: true
-# AeroSpace is an i3-like tiling window manager for macOS
-cask "nikitabobko/tap/aerospace", trusted: true
 # Image editing and design software
 cask "affinity"
+# Android SDK component
+cask "android-platform-tools"
 # Agent orchestration platform
 cask "antigravity"
 # Terminal interface for Antigravity agents
@@ -262,6 +261,8 @@ cask "neovide-app"
 cask "obsidian"
 # Get up and running with large language models locally
 cask "ollama-app"
+# Tiling window manager
+cask "omniwm"
 # AI coding agent desktop client
 cask "opencode-desktop"
 # G-code generator for 3D printers
@@ -278,6 +279,8 @@ cask "sf-symbols"
 cask "stats"
 # Open-source media center
 cask "stremio"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
 # Menu bar manager
 cask "thaw"
 # Application launcher and productivity tool

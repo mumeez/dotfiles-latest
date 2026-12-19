@@ -5,20 +5,36 @@ local icons = {
     plus = "􀅼",
     loading = "􀖇",
     apple = "􀣺",
+    launcher = "⊞",
     gear = "􀍟",
     cpu = "􀫥",
+    memory = "◫",
+    ai = "✦",
+    agent_active = "🦖",
+    agent_idle = "🦖",
     clipboard = "􀉄",
+
+    weather = {
+      clear = "☀︎",
+      night = "☾",
+      partly = "⛅︎",
+      cloudy = "☁︎",
+      rain = "☂︎",
+      snow = "❄︎",
+      storm = "⚡︎",
+      fog = "≡",
+    },
 
     switch = {
       on = "􁏮",
       off = "􁏯",
     },
     volume = {
-      _100="􀊩",
-      _66="􀊧",
-      _33="􀊥",
-      _10="􀊡",
-      _0="􀊣",
+      _100 = "􀊩",
+      _66 = "􀊧",
+      _33 = "􀊥",
+      _10 = "􀊡",
+      _0 = "􀊣",
     },
     battery = {
       _100 = "􀛨",
@@ -26,7 +42,7 @@ local icons = {
       _50 = "􀺶",
       _25 = "􀛩",
       _0 = "􀛪",
-      charging = "􀢋"
+      charging = "􀢋",
     },
     wifi = {
       upload = "􀄨",
@@ -47,20 +63,36 @@ local icons = {
     plus = "",
     loading = "",
     apple = "",
+    launcher = "󰀻",
     gear = "",
     cpu = "",
-    clipboard = "Missing Icon",
+    memory = "",
+    ai = "✦",
+    agent_active = "🦖",
+    agent_idle = "🦖",
+    clipboard = "󰅌",
+
+    weather = {
+      clear = "",
+      night = "",
+      partly = "",
+      cloudy = "",
+      rain = "",
+      snow = "",
+      storm = "",
+      fog = "",
+    },
 
     switch = {
       on = "󱨥",
       off = "󱨦",
     },
     volume = {
-      _100="",
-      _66="",
-      _33="",
-      _10="",
-      _0="",
+      _100 = "",
+      _66 = "",
+      _33 = "",
+      _10 = "",
+      _0 = "",
     },
     battery = {
       _100 = "",
@@ -68,14 +100,14 @@ local icons = {
       _50 = "",
       _25 = "",
       _0 = "",
-      charging = ""
+      charging = "",
     },
     wifi = {
       upload = "",
       download = "",
       connected = "󰖩",
       disconnected = "󰖪",
-      router = "Missing Icon"
+      router = "󰑩",
     },
     media = {
       back = "",

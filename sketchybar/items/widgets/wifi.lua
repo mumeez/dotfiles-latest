@@ -2,188 +2,170 @@ local icons = require("icons")
 local colors = require("colors")
 local settings = require("settings")
 
--- Execute the event provider binary which provides the event "network_update"
--- for the network interface "en0", which is fired every 2.0 seconds.
-sbar.exec("killall network_load >/dev/null; $CONFIG_DIR/helpers/event_providers/network_load/bin/network_load en0 network_update 2.0")
+sbar.exec("killall network_load >/dev/null 2>&1; $CONFIG_DIR/helpers/event_providers/network_load/bin/network_load en0 network_update 2.0")
 
-local popup_width = 250
+local popup_width = 240
 
 local wifi_up = sbar.add("item", "widgets.wifi1", {
   position = "right",
-  padding_left = -5,
+  padding_left = -4,
+  padding_right = 6,
   width = 0,
   icon = {
-    padding_right = 0,
+    padding_right = 1,
     font = {
       style = settings.font.style_map["Bold"],
-      size = 9.0,
+      size = 8.5,
     },
     string = icons.wifi.upload,
+    color = colors.hadal,
   },
   label = {
     font = {
       family = settings.font.numbers,
       style = settings.font.style_map["Bold"],
-      size = 9.0,
+      size = 8.5,
     },
-    color = colors.red,
-    string = "??? Bps",
+    color = colors.hadal,
+    string = "000 Bps",
   },
+  background = { drawing = false },
   y_offset = 4,
 })
 
 local wifi_down = sbar.add("item", "widgets.wifi2", {
   position = "right",
-  padding_left = -5,
+  padding_left = -4,
+  padding_right = 6,
   icon = {
-    padding_right = 0,
+    padding_right = 1,
     font = {
       style = settings.font.style_map["Bold"],
-      size = 9.0,
+      size = 8.5,
     },
     string = icons.wifi.download,
+    color = colors.teal,
   },
   label = {
     font = {
       family = settings.font.numbers,
       style = settings.font.style_map["Bold"],
-      size = 9.0,
+      size = 8.5,
     },
-    color = colors.blue,
-    string = "??? Bps",
+    color = colors.teal,
+    string = "000 Bps",
   },
+  background = { drawing = false },
   y_offset = -4,
 })
 
-local wifi = sbar.add("item", "widgets.wifi.padding", {
+local wifi = sbar.add("item", "widgets.wifi.icon", {
   position = "right",
+  icon = {
+    string = icons.wifi.connected,
+    color = colors.teal,
+    padding_left = 7,
+    padding_right = 2,
+    font = { size = 13.0 },
+  },
   label = { drawing = false },
+  background = { drawing = false },
+  padding_left = 0,
+  padding_right = 0,
 })
 
--- Background around the item
 local wifi_bracket = sbar.add("bracket", "widgets.wifi.bracket", {
   wifi.name,
   wifi_up.name,
-  wifi_down.name
+  wifi_down.name,
 }, {
-  background = { color = colors.bg1 },
-  popup = { align = "center", height = 30 }
+  background = {
+    color = colors.deep_sea,
+    border_color = colors.benthic,
+    border_width = 1,
+    corner_radius = 6,
+    height = 26,
+  },
+  popup = { align = "center", height = 28 },
 })
 
-local ssid = sbar.add("item", {
+local ssid = sbar.add("item", "widgets.wifi.ssid", {
   position = "popup." .. wifi_bracket.name,
   icon = {
-    font = {
-      style = settings.font.style_map["Bold"]
-    },
+    font = { style = settings.font.style_map["Bold"] },
     string = icons.wifi.router,
+    color = colors.teal,
   },
   width = popup_width,
   align = "center",
   label = {
-    font = {
-      size = 15,
-      style = settings.font.style_map["Bold"]
-    },
+    font = { size = 13.5, style = settings.font.style_map["Bold"] },
     max_chars = 18,
-    string = "????????????",
+    string = "Wi-Fi",
+    color = colors.specter,
   },
-  background = {
-    height = 2,
-    color = colors.grey,
-    y_offset = -15
-  }
+  background = { height = 2, color = colors.benthic, y_offset = -14 },
 })
 
-local hostname = sbar.add("item", {
+local hostname = sbar.add("item", "widgets.wifi.hostname", {
   position = "popup." .. wifi_bracket.name,
-  icon = {
-    align = "left",
-    string = "Hostname:",
-    width = popup_width / 2,
-  },
-  label = {
-    max_chars = 20,
-    string = "????????????",
-    width = popup_width / 2,
-    align = "right",
-  }
+  icon = { align = "left", string = "Hostname:", color = colors.grey, width = popup_width / 2 },
+  label = { max_chars = 20, string = "--", color = colors.specter, width = popup_width / 2, align = "right" },
+  background = { drawing = false },
 })
 
-local ip = sbar.add("item", {
+local ip = sbar.add("item", "widgets.wifi.ip", {
   position = "popup." .. wifi_bracket.name,
-  icon = {
-    align = "left",
-    string = "IP:",
-    width = popup_width / 2,
-  },
-  label = {
-    string = "???.???.???.???",
-    width = popup_width / 2,
-    align = "right",
-  }
+  icon = { align = "left", string = "IP:", color = colors.grey, width = popup_width / 2 },
+  label = { string = "--", color = colors.green, width = popup_width / 2, align = "right", font = { family = settings.font.numbers } },
+  background = { drawing = false },
 })
 
-local mask = sbar.add("item", {
+local mask = sbar.add("item", "widgets.wifi.mask", {
   position = "popup." .. wifi_bracket.name,
-  icon = {
-    align = "left",
-    string = "Subnet mask:",
-    width = popup_width / 2,
-  },
-  label = {
-    string = "???.???.???.???",
-    width = popup_width / 2,
-    align = "right",
-  }
+  icon = { align = "left", string = "Subnet:", color = colors.grey, width = popup_width / 2 },
+  label = { string = "--", color = colors.specter, width = popup_width / 2, align = "right", font = { family = settings.font.numbers } },
+  background = { drawing = false },
 })
 
-local router = sbar.add("item", {
+local router = sbar.add("item", "widgets.wifi.router", {
   position = "popup." .. wifi_bracket.name,
-  icon = {
-    align = "left",
-    string = "Router:",
-    width = popup_width / 2,
-  },
-  label = {
-    string = "???.???.???.???",
-    width = popup_width / 2,
-    align = "right",
-  },
+  icon = { align = "left", string = "Router:", color = colors.grey, width = popup_width / 2 },
+  label = { string = "--", color = colors.specter, width = popup_width / 2, align = "right", font = { family = settings.font.numbers } },
+  background = { drawing = false },
 })
 
-sbar.add("item", { position = "right", width = settings.group_paddings })
+sbar.add("item", "widgets.wifi.padding", {
+  position = "right",
+  width = settings.group_paddings,
+})
 
 wifi_up:subscribe("network_update", function(env)
-  local up_color = (env.upload == "000 Bps") and colors.grey or colors.red
-  local down_color = (env.download == "000 Bps") and colors.grey or colors.blue
+  local up_color = (env.upload == "000 Bps") and colors.hadal or colors.amber
+  local down_color = (env.download == "000 Bps") and colors.hadal or colors.teal
   wifi_up:set({
     icon = { color = up_color },
-    label = {
-      string = env.upload,
-      color = up_color
-    }
+    label = { string = env.upload, color = up_color },
   })
   wifi_down:set({
     icon = { color = down_color },
-    label = {
-      string = env.download,
-      color = down_color
-    }
+    label = { string = env.download, color = down_color },
   })
 end)
 
-wifi:subscribe({"wifi_change", "system_woke"}, function(env)
-  sbar.exec("ipconfig getifaddr en0", function(ip)
-    local connected = not (ip == "")
+local function update_wifi_status()
+  sbar.exec("ipconfig getifaddr en0", function(addr)
+    local connected = (addr or ""):gsub("%s+", "") ~= ""
     wifi:set({
       icon = {
         string = connected and icons.wifi.connected or icons.wifi.disconnected,
-        color = connected and colors.white or colors.red,
+        color = connected and colors.teal or colors.pink,
       },
     })
   end)
-end)
+end
+
+wifi:subscribe({ "forced", "wifi_change", "system_woke" }, update_wifi_status)
 
 local function hide_details()
   wifi_bracket:set({ popup = { drawing = false } })
@@ -192,21 +174,22 @@ end
 local function toggle_details()
   local should_draw = wifi_bracket:query().popup.drawing == "off"
   if should_draw then
-    wifi_bracket:set({ popup = { drawing = true }})
+    wifi_bracket:set({ popup = { drawing = true } })
     sbar.exec("networksetup -getcomputername", function(result)
-      hostname:set({ label = result })
+      hostname:set({ label = (result or ""):gsub("%s+$", "") })
     end)
     sbar.exec("ipconfig getifaddr en0", function(result)
-      ip:set({ label = result })
+      ip:set({ label = (result or ""):gsub("%s+$", "") })
     end)
-    sbar.exec("ipconfig getsummary en0 | awk -F ' SSID : '  '/ SSID : / {print $2}'", function(result)
-      ssid:set({ label = result })
+    sbar.exec("ipconfig getsummary en0 | awk -F ' SSID : ' '/ SSID : / {print $2}'", function(result)
+      local s = (result or ""):gsub("%s+$", "")
+      ssid:set({ label = s ~= "" and s or "Connected" })
     end)
     sbar.exec("networksetup -getinfo Wi-Fi | awk -F 'Subnet mask: ' '/^Subnet mask: / {print $2}'", function(result)
-      mask:set({ label = result })
+      mask:set({ label = (result or ""):gsub("%s+$", "") })
     end)
     sbar.exec("networksetup -getinfo Wi-Fi | awk -F 'Router: ' '/^Router: / {print $2}'", function(result)
-      router:set({ label = result })
+      router:set({ label = (result or ""):gsub("%s+$", "") })
     end)
   else
     hide_details()
@@ -220,8 +203,8 @@ wifi:subscribe("mouse.exited.global", hide_details)
 
 local function copy_label_to_clipboard(env)
   local label = sbar.query(env.NAME).label.value
-  sbar.exec("echo \"" .. label .. "\" | pbcopy")
-  sbar.set(env.NAME, { label = { string = icons.clipboard, align="center" } })
+  sbar.exec('printf "%s" "' .. label .. '" | pbcopy')
+  sbar.set(env.NAME, { label = { string = "Copied!", align = "right" } })
   sbar.delay(1, function()
     sbar.set(env.NAME, { label = { string = label, align = "right" } })
   end)
@@ -232,3 +215,5 @@ hostname:subscribe("mouse.clicked", copy_label_to_clipboard)
 ip:subscribe("mouse.clicked", copy_label_to_clipboard)
 mask:subscribe("mouse.clicked", copy_label_to_clipboard)
 router:subscribe("mouse.clicked", copy_label_to_clipboard)
+
+update_wifi_status()

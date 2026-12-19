@@ -1,6 +1,6 @@
 # agentic-tools
 
-Portable configuration, global rules, custom agents, and skills for my AI / agentic coding stack (Claude Code · Antigravity / Gemini · OpenCode · Freebuff · Ollama), with Herdr as the multi-agent cockpit and Rex as the terminal/multiplexer.
+Portable configuration, global rules, custom agents, and skills for my AI / agentic coding stack (Claude Code · Antigravity / Gemini · OpenCode · Freebuff · Ollama), with Rex for terminal sessions and agent handoffs.
 
 > **Privacy note:** All API keys, OAuth tokens, auth files, session logs, caches, and machine-specific hostnames/paths have been stripped before committing.
 
@@ -41,6 +41,34 @@ agentic-tools/
 ## Setting Up on a New Machine
 
 Assuming this repo is cloned at `~/github/dotfiles-latest`:
+
+### Codex and Neon on a fresh Mac
+
+Use this section for the two primary agents. The older setup commands below cover other tools as well. Review existing files before linking anything. Never replace a populated skills directory with a link.
+
+1. Restore this repository under `~/github/dotfiles-latest`, project checkouts under `~/Projects`, and the Obsidian vault under `~/Obsidian/mumeez-vault`. Verify that `Shared/Start Here.md` exists. A clone only includes committed work. Check for separate local backups before migrating.
+2. Install Codex CLI, Antigravity CLI and Rex from their official distributions. Check `command -v codex agy rex`. Sign in with ChatGPT for Codex and the subscription account for Antigravity. Verify included usage before starting work. Never copy authentication files into Git.
+3. Use `agentic-tools/rules/CLAUDE.md` for the shared project and handoff rules. On an empty setup link it to `~/.gemini/GEMINI.md` and `~/.codex/AGENTS.md` after creating the parent folders. On a working machine compare first and preserve local edits. The separate `~/.gemini/config/GEMINI.md` is a different file.
+4. For each directory in `agentic-tools/skills/` containing SKILL.md, link that directory into `~/.agents/skills/` under the same name if absent. Existing links via `~/.claude/skills/` are fine. Keep Codex system skills separate. Restore Rex and its CLI before using its generated skill.
+5. Add `.agent-handoff.md` on its own line to the active global Git excludes file. Check `git config --global --get core.excludesfile` first. With the standard macOS paths and no override, use `~/.config/git/ignore`.
+6. Open two Rex panes in the same project. Check the destination and available plan usage before a transfer. One agent edits at a time. Test with a disposable project and a short handoff when both subscriptions have capacity.
+
+#### Checks before a model request
+
+Run from the dotfiles repository root. The comparison prints any differences. On the December 2026 Mac the Codex copy differed only in the introductory skills path.
+
+```sh
+codex login status
+agy usage
+rex ls
+git check-ignore -v .agent-handoff.md
+diff -u ~/.codex/AGENTS.md ~/.gemini/GEMINI.md
+for skill in agentic-tools/skills/*/SKILL.md; do
+  cmp "$skill" "$HOME/.agents/${skill#agentic-tools/}"
+done
+```
+
+Review desktop plugins and reconnect accounts individually. Installed files alone do not establish authorization. Keep billing preferences, account credentials and machine-specific app settings out of this repository.
 
 ### 1. Global Rules & Shared Skills
 
@@ -116,14 +144,13 @@ alias ai-stop='~/scripts/ai-stack.sh stop'
 alias ai-status='~/scripts/ai-stack.sh status'
 ```
 
-### 6. Herdr & Rex (manual installs — not in Brewfile)
+### 6. Rex (manual install)
 
-Both ship as signed DMGs, so `brew bundle` won't restore them. After installing the apps, put their CLIs on PATH:
+Install Rex separately from the Brewfile, then put its CLI on PATH.
 
 ```bash
-ln -sfn /Applications/Herdr.app/Contents/MacOS/Herdr ~/.local/bin/herdr-app
 ln -sfn "$HOME/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex" ~/.local/bin/rex
 ```
 
-- **Herdr** (multi-agent cockpit): config is local-only in `~/.config/herdr-app/` (`settings.json`, `keys.json`, `programs.json`, `layouts/`, `themes/`, `mods/`). Agents appeared in its sidebar only by starting them inside a Herdr terminal.
+- **Herdr** (past trial, skip during restore): config is local-only in `~/.config/herdr-app/` (`settings.json`, `keys.json`, `programs.json`, `layouts/`, `themes/`, `mods/`). Agents appeared in its sidebar only by starting them inside a Herdr terminal.
 - **Rex** (terminal + server-side sessions): config is `~/.config/rex/init.lua`. Claude and OpenCode report agent status via OSC 7501; `rex skill setup` installs/refreshes the per-agent skill + hook (Codex needs `rex skill setup` + `/hooks` approval).

@@ -15,7 +15,7 @@
 ## Environments & Tech Stack
 - **Primary laptop (macOS):**
   - Default stack for Mac-first apps is **Swift + SwiftUI** (macOS 14+, modern `@Observable` patterns), dropping down to AppKit only when SwiftUI lacks native support.
-  - Desktop setup uses **AeroSpace** and **SketchyBar**.
+  - Desktop setup uses **OmniWM** (migrated from AeroSpace + SketchyBar).
 - **Linux machines (Arch Linux + Hyprland):**
   - Frequent Lua and `~/.config` dotfile work (Hyprland, Waybar, Neovim, etc.).
   - Hyprland config keys and dispatchers change across releases — verify syntax against the installed Hyprland version or current docs before changing keys.

@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "small_model": "opencode/flint-40b-free",
+  "small_model": "opencode/deepseek-v4.1-flash-free",
   "default_agent": "orchestrator",
   "provider": {
     "ollama": {
@@ -10,14 +10,6 @@
         "baseURL": "http://localhost:11434/v1"
       },
       "models": {
-        "ornith:9b": {
-          "name": "Ornith 1.0 9B",
-          "tool_call": true,
-          "limit": {
-            "context": 262144,
-            "output": 8192
-          }
-        },
         "phi4-mini:latest": {
           "name": "Phi-4 Mini 3.8B",
           "tool_call": true,

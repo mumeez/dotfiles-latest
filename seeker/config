@@ -1,19 +1,21 @@
 # Seeker configuration (~/.config/seeker/config)
 # Ghostty-style key = value settings — press Cmd+Shift+, in Seeker to hot-reload
 
-theme = book-paper
-app-icon = lens-dark
+theme = eink-night
+app-icon = lookout-binoculars
 font = new-york
 font-size = 20
 line-spacing = 1.68
-column-width = 680
-paper-warmth = 0.42
-paper-grain = 1.00
+column-width = 1040
+paper-warmth = 0.76
+paper-grain = 0.76
 notes-folder = ~/Documents/Seeker/Notes
 library-folder = ~/Documents/Seeker/Library
 linked-books-folder = 
-last-opened-book = 808A155F-7EA7-4D6E-9CE5-EE8EAB99F145
+last-opened-book = 81562698-62BA-4F8A-9647-607E0046272D
 typewriter-model = retro1980s
 typewriter-sound = true
+typewriter-haptics = true
 auto-save = true
 reader-paged = false
+show-bible-tab = true
