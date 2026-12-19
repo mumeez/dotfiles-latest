@@ -7,9 +7,6 @@ Personal macOS dotfiles for my daily setup (Apple Silicon · OmniWM · Doom Emac
 | Directory | App / Tool |
 |---|---|
 | `omniwm/` | OmniWM tiling window manager & OmniShell status bar (`~/.config/omniwm/`) |
-| `aerospace/` | AeroSpace tiling window manager (`~/.aerospace.toml`) *(archived — previous WM/bar setup kept for reference)* |
-| `sketchybar/` | SketchyBar status bar (Lua / SbarLua) *(archived — previous WM/bar setup kept for reference)* |
-| `borders/` | JankyBorders active window borders *(archived — previous WM/bar setup kept for reference)* |
 | `doom/` | Doom Emacs (`init.el`, `config.el`, `packages.el`) |
 | `nvim/` | Neovim configuration |
 | `ghostty/` | Ghostty terminal |
